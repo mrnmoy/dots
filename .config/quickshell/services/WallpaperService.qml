@@ -37,7 +37,7 @@ Singleton {
     Process {
         id: thumbGenProc
         running: true
-        command: ["/bin/sh", "-c", `${Quickshell.shellDir}/scripts/generate-thumbnails.sh`]
+        command: ["/bin/sh", "-c", `${Quickshell.shellDir}/scripts/generate-thumbnails.sh ${Config.wallpapersDir}`]
 
         stdout: StdioCollector {
             onStreamFinished: {

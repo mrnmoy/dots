@@ -202,9 +202,8 @@ Rectangle {
 
             IconButton {
                 id: expandBtn
-                visible: summary.truncated || body.truncated
+                visible: root.expanded || summary.truncated || body.truncated
                 icon: root.expanded ? "󰞙" : "󰞖"
-                // enabled:
                 size: 16
                 onClicked: root.expanded = !root.expanded
             }
@@ -242,6 +241,49 @@ Rectangle {
                 elide: Text.ElideRight
                 wrapMode: root.expanded ? Text.Wrap : Text.NoWrap
             }
+
+            Rectangle {
+                visible: root.modelData.hasInlineReply
+                color: "#0fffffff"
+                radius: 20
+                Layout.fillWidth: true
+                Layout.topMargin: 8
+                implicitHeight: 36
+
+                RowLayout {
+                    anchors.fill: parent
+
+                    IconButton {
+                        id: emojiBtn
+                        icon: "󰱯"
+                        size: 20
+                        radius: 20
+                        Layout.leftMargin: 6
+                    }
+
+                    TextFieldBase {
+                        id: replyInput
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        // padding: 8
+                        font.pixelSize: 16
+                        placeholderText: "Reply"
+                    }
+
+                    IconButton {
+                        id: sendReplyBtn
+                        enabled: replyInput.text !== ""
+                        icon: "󰒊"
+                        size: 20
+                        radius: 20
+                        Layout.rightMargin: 6
+                        onClicked: {
+                            console.log("sent reply: ", replyInput.text);
+                            replyInput.text = "";
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -271,9 +313,5 @@ Rectangle {
         // } else if (deltaT < (60 * 24)) {
         //     return deltaT / 60 + "Hours" + "Mins ago";
         // }
-    }
-    Component.onCompleted: {
-        // if (summary.truncated || body.truncated)
-        //     expandBtn.visible = true;
     }
 }

@@ -15,7 +15,6 @@ PanelWindow {
     readonly property bool active: ShellState.osd
 
     onActiveChanged: if (active)
-        // onVisibleChanged: if (visible)
         inAnimation.start()
 
     anchors {
@@ -186,8 +185,8 @@ PanelWindow {
             RowLayout {
                 id: applicationsContent
                 implicitHeight: parent.height
-                // implicitWidth: active ? applicationsList.width : 0
-                visible: false
+                // implicitWidth: visible ? applicationsList.width : 0
+                visible: true
                 spacing: 8
 
                 // Binding {

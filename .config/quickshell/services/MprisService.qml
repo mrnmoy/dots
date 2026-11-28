@@ -18,7 +18,6 @@ Singleton {
     readonly property list<Player> players: {
         let result = [];
 
-        console.log(Mpris.players.values.length);
         // for (let i = 0; i < Mpris.players.rowCount(); i++) {
         for (let i = 0; i < Mpris.players.values.length; i++) {
             result.push(wrapper.createObject(root, {

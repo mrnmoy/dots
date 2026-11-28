@@ -22,7 +22,6 @@ Singleton {
         path: `${Quickshell.env("HOME")}/.config/themes/colors.json`
         watchChanges: true
         onFileChanged: reload()
-        onDataChanged: console.log("jsoncolors: ", data())
     }
 
     // Loader {

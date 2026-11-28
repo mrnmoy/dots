@@ -32,5 +32,5 @@ Singleton {
             blacklist: ["Mozilla zen"]
         })
 
-    property string wallpapersDir: "Desktop"
+    property string wallpapersDir: "Downloads"
 }

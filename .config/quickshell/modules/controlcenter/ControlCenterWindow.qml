@@ -416,8 +416,8 @@ PanelWindow {
                         }
 
                         Repeater {
-                            model: NotificationService.trackedNotificationsModel
-                            // model: NotificationService.trackedNotifications
+                            // model: NotificationService.trackedNotificationsModel
+                            model: NotificationService.trackedNotifications
 
                             NotificationCard {
                                 onDismiss: {

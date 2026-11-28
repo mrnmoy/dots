@@ -129,108 +129,97 @@ RowLayout {
                     lineHeight: 0
                 }
 
-                ListView {
-                    id: lyricsList
-                    visible: parent.visible && !lyricsStatusText.visible
+                Loader {
+                    active: root.modelData.lyricsEnabled && root.modelData.lyricsAvailable
                     anchors.fill: parent
-                    model: root.modelData.lyrics
-                    currentIndex: root.modelData.currentLyricsIndex
-                    clip: true
-                    spacing: 4
-                    interactive: false
-                    snapMode: ListView.NoSnap
-                    highlightRangeMode: ListView.StrictlyEnforceRange
-                    preferredHighlightBegin: (lyricsContainer.height / 2) - (currentItem.height / 2)
-                    preferredHighlightEnd: (lyricsContainer.height / 2) + (currentItem.height / 2)
-                    // highlightMoveDuration: 1000
-                    // highlightMoveVelocity: 0.25
-                    // Behavior on preferredHighlightBegin {
-                    //     NumberAnimation {
-                    //         duration: 1000
-                    //     }
-                    // }
-                    // Behavior on preferredHighlightEnd {
-                    //     NumberAnimation {
-                    //         duration: 1000
-                    //     }
-                    // }
 
-                    delegate: Item {
-                        id: lyricsItem
-                        // anchors.left: parent.left
-                        // anchors.right: parent.right
-                        width: lyricsContainer.width
-                        height: lyricsText.height
+                    ListView {
+                        id: lyricsList
+                        model: root.modelData.lyrics
+                        currentIndex: root.modelData.currentLyricsIndex
+                        clip: true
+                        spacing: 4
+                        interactive: false
+                        snapMode: ListView.NoSnap
+                        highlightRangeMode: ListView.StrictlyEnforceRange
+                        preferredHighlightBegin: (lyricsContainer.height / 2) - (currentItem.height / 2)
+                        preferredHighlightEnd: (lyricsContainer.height / 2) + (currentItem.height / 2)
 
-                        required property var modelData
-                        required property int index
-                        // readonly property int currentIndex: lyricsList.currentIndex
-                        Text {
-                            id: lyricsText
-                            anchors.left: parent.left
-                            anchors.right: parent.right
+                        delegate: Item {
+                            id: lyricsItem
+                            width: lyricsContainer.width
+                            height: lyricsText.height
 
-                            horizontalAlignment: Text.AlignHCenter
-                            text: lyricsItem.modelData.text
-                            color: "#ffffff"
-                            // lineHeight: 0
-                            wrapMode: Text.WordWrap
-                            font.pixelSize: 16
-                            font.weight: Font.DemiBold
-                        }
+                            required property var modelData
+                            required property int index
 
-                        states: [
-                            State {
-                                name: "primary"
-                                when: lyricsItem.index == lyricsList.currentIndex
+                            Text {
+                                id: lyricsText
+                                anchors.left: parent.left
+                                anchors.right: parent.right
 
-                                PropertyChanges {
-                                    target: lyricsItem
-                                    scale: 1
-                                    opacity: 1
-                                }
-                            },
-                            State {
-                                name: "secondary"
-                                when: lyricsItem.index == lyricsList.currentIndex + 1 || lyricsItem.index == lyricsList.currentIndex - 1
-
-                                PropertyChanges {
-                                    target: lyricsItem
-                                    scale: 0.75
-                                    opacity: 0.75
-                                }
-                            },
-                            State {
-                                name: "tertiary"
-                                when: lyricsItem.index == lyricsList.currentIndex + 2 || lyricsItem.index == lyricsList.currentIndex - 2
-
-                                PropertyChanges {
-                                    target: lyricsItem
-                                    scale: 0.5
-                                    opacity: 0.5
-                                }
-                            },
-                            State {
-                                name: "others"
-                                when: lyricsItem.index == lyricsList.currentIndex + 3 || lyricsItem.index == lyricsList.currentIndex - 3
-
-                                PropertyChanges {
-                                    target: lyricsItem
-                                    scale: 0.25
-                                    opacity: 0.25
-                                }
-                            },
-                            State {
-                                name: "etc"
-                                when: lyricsItem.index >= lyricsList.currentIndex + 4 || lyricsItem.index <= lyricsList.currentIndex - 4
-
-                                PropertyChanges {
-                                    target: lyricsItem
-                                    scale: 0
-                                    opacity: 0
-                                }
+                                horizontalAlignment: Text.AlignHCenter
+                                text: lyricsItem.modelData.text
+                                color: "#ffffff"
+                                // lineHeight: 0
+                                wrapMode: Text.WordWrap
+                                font.pixelSize: 16
+                                font.weight: Font.DemiBold
                             }
-                        ]
+
+                            states: [
+                                State {
+                                    name: "primary"
+                                    when: lyricsItem.index === lyricsList.currentIndex
+
+                                    PropertyChanges {
+                                        target: lyricsItem
+                                        scale: 1
+                                        opacity: 1
+                                    }
+                                },
+                                State {
+                                    name: "secondary"
+                                    when: lyricsItem.index === lyricsList.currentIndex + 1 || lyricsItem.index === lyricsList.currentIndex - 1
+
+                                    PropertyChanges {
+                                        target: lyricsItem
+                                        scale: 0.75
+                                        opacity: 0.75
+                                    }
+                                },
+                                State {
+                                    name: "tertiary"
+                                    when: lyricsItem.index === lyricsList.currentIndex + 2 || lyricsItem.index === lyricsList.currentIndex - 2
+
+                                    PropertyChanges {
+                                        target: lyricsItem
+                                        scale: 0.5
+                                        opacity: 0.5
+                                    }
+                                },
+                                State {
+                                    name: "others"
+                                    when: lyricsItem.index === lyricsList.currentIndex + 3 || lyricsItem.index === lyricsList.currentIndex - 3
+
+                                    PropertyChanges {
+                                        target: lyricsItem
+                                        scale: 0.25
+                                        opacity: 0.25
+                                    }
+                                },
+                                State {
+                                    name: "etc"
+                                    when: lyricsItem.index >= lyricsList.currentIndex + 4 || lyricsItem.index <= lyricsList.currentIndex - 4
+
+                                    PropertyChanges {
+                                        target: lyricsItem
+                                        scale: 0
+                                        opacity: 0
+                                    }
+                                }
+                            ]
+                        }
                     }
                 }
 
@@ -350,11 +339,10 @@ RowLayout {
 
         HorizontalSlider {
             id: progress
-            visible: root.modelData.source.positionSupported
             implicitHeight: 12
             Layout.fillWidth: true
             Layout.topMargin: 4
-            enabled: root.modelData.source.canSeek
+            enabled: root.modelData.source.positionSupported
 
             from: 0
             to: root.modelData.source.length
@@ -362,9 +350,9 @@ RowLayout {
 
             value: root.modelData.source.position
             onMoved: {
-                root.modelData.source.seek(value);
+                root.modelData.source.position = value;
+                // root.modelData.source.seek(value);
                 root.modelData.syncLyrics(); // TODO add connection to source.seek
-                // root.modelData.source.position = value;
             }
             // onValueChanged: console.log("progress", value)
 

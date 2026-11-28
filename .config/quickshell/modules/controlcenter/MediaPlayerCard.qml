@@ -119,11 +119,10 @@ Rectangle {
 
             HorizontalSlider {
                 id: progress
-                visible: root.modelData.source.positionSupported
                 implicitHeight: 12
                 Layout.fillWidth: true
                 Layout.topMargin: 4
-                enabled: root.modelData.source.canSeek
+                enabled: root.modelData.source.positionSupported
 
                 from: 0
                 to: root.modelData.source.length
