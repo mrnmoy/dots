@@ -36,7 +36,9 @@ Singleton {
     onPlayerChanged: {
         if (player !== undefined) {
             lastPlayerIndex = players.indexOf(player);
-            ThemeService.set(root.player.source.trackArtUrl.split("file://")[1], Config.appearence.dynamicWallpaper, true);
+
+            if (Config.appearence.dynamicColors === "auto" || Config.appearence.dynamicColors === "media")
+                ThemeService.set(root.player.source.trackArtUrl.split("file://")[1], Config.appearence.dynamicWallpaper, true);
         }
     }
     // onActivePlayersChanged: {

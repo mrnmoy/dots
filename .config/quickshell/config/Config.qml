@@ -19,9 +19,9 @@ Singleton {
     property var appearence: ({
             theme: "auto" // "auto" | "light" | "dark"
             ,
-            dynamicColors: "auto" // "auto" | "wallpaper" | "media" | "none"
+            dynamicColors: "wallpaper" // "auto" | "wallpaper" | "media" | "none"
             ,
-            dynamicWallpaper: true,
+            dynamicWallpaper: false,
             // wallpaperBlur:, 20 // TODO
             animationDuration: 250,
             timeout: 0

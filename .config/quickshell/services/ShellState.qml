@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Services.Polkit
 
 Singleton {
     property ShellScreen screen: Quickshell.screens[0]
@@ -17,4 +18,7 @@ Singleton {
     property bool wallpaper: false
     property bool logout: false
     property bool mpd: false
+    property bool configeditor: false
+    property bool workspaces: false
+    property bool authflow: PolkitAgent.isActive
 }

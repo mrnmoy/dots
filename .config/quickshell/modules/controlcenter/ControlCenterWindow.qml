@@ -316,12 +316,18 @@ PanelWindow {
 
                         // Brightness slider
                         HorizontalSlider {
-                            visible: BrightnessService.hasBacklight
+                            // visible: BrightnessService.hasBacklight
                             Layout.fillWidth: true
                             icon: "󰃠"
 
-                            value: BrightnessService.getBrightness()
-                            onMoved: BrightnessService.setBrightness(value)
+                            from: 0
+                            to: 100
+                            stepSize: 1
+                            // value: BrightnessService.getBrightness()
+                            value: BrightnessService.brightness
+                            onMoved: BrightnessService.set(value)
+
+                            Component.onCompleted: BrightnessService.refresh()
                         }
 
                         // Sink volume slider
@@ -342,22 +348,22 @@ PanelWindow {
                             }
                         }
                         // Source volume slider
-                        HorizontalSlider {
-                            Layout.fillWidth: true
-                            icon: ""
-
-                            from: 0
-                            to: 1
-                            stepSize: 0.01
-                            value: AudioService.source.audio.volume
-                            onMoved: AudioService.source.audio.volume = value
-
-                            Behavior on value {
-                                NumberAnimation {
-                                    duration: Config.appearence.animationDuration || 500
-                                }
-                            }
-                        }
+                        // HorizontalSlider {
+                        //     Layout.fillWidth: true
+                        //     icon: ""
+                        //
+                        //     from: 0
+                        //     to: 1
+                        //     stepSize: 0.01
+                        //     value: AudioService.source.audio.volume
+                        //     onMoved: AudioService.source.audio.volume = value
+                        //
+                        //     Behavior on value {
+                        //         NumberAnimation {
+                        //             duration: Config.appearence.animationDuration || 500
+                        //         }
+                        //     }
+                        // }
                     }
 
                     Item {

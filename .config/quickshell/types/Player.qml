@@ -74,7 +74,8 @@ QtObject {
 
         function onTrackArtUrlChanged() {
             if (root.source.trackArtUrl !== "") {
-                ThemeService.set(root.source.trackArtUrl.split("file://")[1], Config.appearence.dynamicWallpaper, true);
+                if (Config.appearence.dynamicColors === "auto" || Config.appearence.dynamicColors === "media")
+                    ThemeService.set(root.source.trackArtUrl.split("file://")[1], Config.appearence.dynamicWallpaper, true);
             }
         }
 

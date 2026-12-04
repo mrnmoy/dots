@@ -129,97 +129,94 @@ RowLayout {
                     lineHeight: 0
                 }
 
-                Loader {
-                    active: root.modelData.lyricsEnabled && root.modelData.lyricsAvailable
+                ListView {
+                    id: lyricsList
+                    visible: root.modelData.lyricsEnabled && root.modelData.lyricsAvailable
                     anchors.fill: parent
+                    model: root.modelData.lyrics
+                    currentIndex: root.modelData.currentLyricsIndex
+                    clip: true
+                    spacing: 4
+                    interactive: false
+                    snapMode: ListView.NoSnap
+                    highlightRangeMode: ListView.StrictlyEnforceRange
+                    preferredHighlightBegin: (lyricsContainer.height / 2) - (currentItem.height / 2)
+                    preferredHighlightEnd: (lyricsContainer.height / 2) + (currentItem.height / 2)
 
-                    ListView {
-                        id: lyricsList
-                        model: root.modelData.lyrics
-                        currentIndex: root.modelData.currentLyricsIndex
-                        clip: true
-                        spacing: 4
-                        interactive: false
-                        snapMode: ListView.NoSnap
-                        highlightRangeMode: ListView.StrictlyEnforceRange
-                        preferredHighlightBegin: (lyricsContainer.height / 2) - (currentItem.height / 2)
-                        preferredHighlightEnd: (lyricsContainer.height / 2) + (currentItem.height / 2)
+                    delegate: Item {
+                        id: lyricsItem
+                        width: lyricsContainer.width
+                        height: lyricsText.height
 
-                        delegate: Item {
-                            id: lyricsItem
-                            width: lyricsContainer.width
-                            height: lyricsText.height
+                        required property var modelData
+                        required property int index
 
-                            required property var modelData
-                            required property int index
+                        Text {
+                            id: lyricsText
+                            anchors.left: parent.left
+                            anchors.right: parent.right
 
-                            Text {
-                                id: lyricsText
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-
-                                horizontalAlignment: Text.AlignHCenter
-                                text: lyricsItem.modelData.text
-                                color: "#ffffff"
-                                // lineHeight: 0
-                                wrapMode: Text.WordWrap
-                                font.pixelSize: 16
-                                font.weight: Font.DemiBold
-                            }
-
-                            states: [
-                                State {
-                                    name: "primary"
-                                    when: lyricsItem.index === lyricsList.currentIndex
-
-                                    PropertyChanges {
-                                        target: lyricsItem
-                                        scale: 1
-                                        opacity: 1
-                                    }
-                                },
-                                State {
-                                    name: "secondary"
-                                    when: lyricsItem.index === lyricsList.currentIndex + 1 || lyricsItem.index === lyricsList.currentIndex - 1
-
-                                    PropertyChanges {
-                                        target: lyricsItem
-                                        scale: 0.75
-                                        opacity: 0.75
-                                    }
-                                },
-                                State {
-                                    name: "tertiary"
-                                    when: lyricsItem.index === lyricsList.currentIndex + 2 || lyricsItem.index === lyricsList.currentIndex - 2
-
-                                    PropertyChanges {
-                                        target: lyricsItem
-                                        scale: 0.5
-                                        opacity: 0.5
-                                    }
-                                },
-                                State {
-                                    name: "others"
-                                    when: lyricsItem.index === lyricsList.currentIndex + 3 || lyricsItem.index === lyricsList.currentIndex - 3
-
-                                    PropertyChanges {
-                                        target: lyricsItem
-                                        scale: 0.25
-                                        opacity: 0.25
-                                    }
-                                },
-                                State {
-                                    name: "etc"
-                                    when: lyricsItem.index >= lyricsList.currentIndex + 4 || lyricsItem.index <= lyricsList.currentIndex - 4
-
-                                    PropertyChanges {
-                                        target: lyricsItem
-                                        scale: 0
-                                        opacity: 0
-                                    }
-                                }
-                            ]
+                            horizontalAlignment: Text.AlignHCenter
+                            text: lyricsItem.modelData.text
+                            color: "#ffffff"
+                            // lineHeight: 0
+                            wrapMode: Text.WordWrap
+                            font.pixelSize: 16
+                            font.weight: Font.DemiBold
                         }
+
+                        states: [
+                            State {
+                                name: "primary"
+                                when: lyricsItem.index === lyricsList.currentIndex
+
+                                PropertyChanges {
+                                    target: lyricsItem
+                                    scale: 1
+                                    opacity: 1
+                                }
+                            },
+                            State {
+                                name: "secondary"
+                                when: lyricsItem.index === lyricsList.currentIndex + 1 || lyricsItem.index === lyricsList.currentIndex - 1
+
+                                PropertyChanges {
+                                    target: lyricsItem
+                                    scale: 0.75
+                                    opacity: 0.75
+                                }
+                            },
+                            State {
+                                name: "tertiary"
+                                when: lyricsItem.index === lyricsList.currentIndex + 2 || lyricsItem.index === lyricsList.currentIndex - 2
+
+                                PropertyChanges {
+                                    target: lyricsItem
+                                    scale: 0.5
+                                    opacity: 0.5
+                                }
+                            },
+                            State {
+                                name: "others"
+                                when: lyricsItem.index === lyricsList.currentIndex + 3 || lyricsItem.index === lyricsList.currentIndex - 3
+
+                                PropertyChanges {
+                                    target: lyricsItem
+                                    scale: 0.25
+                                    opacity: 0.25
+                                }
+                            },
+                            State {
+                                name: "etc"
+                                when: lyricsItem.index >= lyricsList.currentIndex + 4 || lyricsItem.index <= lyricsList.currentIndex - 4
+
+                                PropertyChanges {
+                                    target: lyricsItem
+                                    scale: 0
+                                    opacity: 0
+                                }
+                            }
+                        ]
                     }
                 }
 

@@ -19,7 +19,9 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("swaync-client -t -sw"))
 -- hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(clipboard))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(passManager))
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("flameshot gui"))
+-- hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("flameshot gui"))
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'))
+-- hl.bind(mainMod .. " + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
 
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.global("quickshell:showcase"))
 hl.bind(mainMod .. " + SPACE", hl.dsp.global("quickshell:launcher"))
@@ -28,6 +30,7 @@ hl.bind(mainMod .. " + P", hl.dsp.global("quickshell:clipboard"))
 hl.bind(mainMod .. " + O", hl.dsp.global("quickshell:osd"))
 hl.bind(mainMod .. " + Q", hl.dsp.global("quickshell:logout"))
 hl.bind(mainMod .. " + slash", hl.dsp.global("quickshell:help"))
+hl.bind(mainMod .. " + C", hl.dsp.global("quickshell:configeditor"))
 -- hl.bind(mainMod .. " + SHIFT + B", hl.dsp.global("quickshell:testmode"))
 
 -- Media Controls
