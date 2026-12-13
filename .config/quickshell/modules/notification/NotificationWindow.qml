@@ -159,6 +159,11 @@ Loader {
                     NotificationService.onScreenNotificationsModel.clear();
                     // ShellState.osn = false;
                 }
+
+                Binding on running {
+                    when: ShellState.controlcenter
+                    value: true
+                }
             }
 
             Column {

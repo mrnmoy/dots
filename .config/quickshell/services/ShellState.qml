@@ -22,4 +22,9 @@ Singleton {
     property bool configeditor: false
     property bool workspaces: false
     property bool authflow: PolkitAgent.isActive
+
+    // onControlcenterChanged: if (controlcenter) {
+    //     if (osn)
+    //         NotificationService.onScreenNotificationsModel.clear();
+    // }
 }
