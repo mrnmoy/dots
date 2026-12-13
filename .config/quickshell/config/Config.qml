@@ -17,6 +17,8 @@ Singleton {
         })
 
     property var appearence: ({
+            transparent: false,
+            blackBg: true,
             theme: "auto" // "auto" | "light" | "dark"
             ,
             dynamicColors: "wallpaper" // "auto" | "wallpaper" | "media" | "none"

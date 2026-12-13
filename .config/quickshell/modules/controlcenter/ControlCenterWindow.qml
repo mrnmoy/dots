@@ -52,6 +52,8 @@ PanelWindow {
             top: parent.top
             right: parent.right
             bottom: parent.bottom
+            // topMargin: 20
+            // bottomMargin: 20
         }
         width: 0
 
@@ -61,7 +63,7 @@ PanelWindow {
             property: "width"
             alwaysRunToEnd: true
             to: root.width
-            duration: Config.appearence.animationDuration || 500
+            duration: ThemeService.animationDuration
             easing.type: Easing.InOutCirc
         }
         PropertyAnimation {
@@ -70,7 +72,7 @@ PanelWindow {
             property: "width"
             alwaysRunToEnd: true
             to: 0
-            duration: Config.appearence.animationDuration || 500
+            duration: ThemeService.animationDuration
             easing.type: Easing.InOutCirc
             onFinished: {
                 ShellState.controlcenter = false;
@@ -115,7 +117,7 @@ PanelWindow {
             anchors.fill: parent
             visible: false
             // smooth: true
-            color: "#01000000"
+            color: Config.appearence.transparent ? "#01000000" : "#000000"
         }
 
         Shape {
@@ -188,6 +190,7 @@ PanelWindow {
                 leftMargin: 16
                 rightMargin: 16
                 bottomMargin: 36
+                // margins: 16
             }
             spacing: 16
 
@@ -243,7 +246,6 @@ PanelWindow {
                 id: scrollable
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                clip: true
 
                 ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
                 ScrollBar.vertical.policy: ScrollBar.AsNeeded
@@ -325,7 +327,9 @@ PanelWindow {
                             stepSize: 1
                             // value: BrightnessService.getBrightness()
                             value: BrightnessService.brightness
-                            onMoved: BrightnessService.set(value)
+                            // onMoved: BrightnessService.set(value)
+                            onPressedChanged: if (!pressed)
+                                BrightnessService.set(value)
 
                             Component.onCompleted: BrightnessService.refresh()
                         }

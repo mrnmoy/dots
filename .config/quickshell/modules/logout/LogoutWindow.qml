@@ -21,7 +21,7 @@ Loader {
 
         // implicitWidth: Math.min(1280, screen.width - 40)
         // implicitHeight: Math.min(720, screen.height - 40)
-        color: "#01000000"
+        color: ThemeService.background
 
         screen: Quickshell.screens[0]
         focusable: true

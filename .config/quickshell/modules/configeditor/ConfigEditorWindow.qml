@@ -40,7 +40,7 @@ Loader {
                 anchors.fill: parent
                 // anchors.margins: 16
                 radius: 20
-                color: "#0fffffff"
+                color: ThemeService.background
                 clip: true
 
                 ColumnLayout {

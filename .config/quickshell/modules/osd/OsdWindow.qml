@@ -47,7 +47,7 @@ PanelWindow {
             property: "width"
             to: root.width
             alwaysRunToEnd: true
-            duration: Config.appearence.animationDuration || 500
+            duration: ThemeService.animationDuration
             easing.type: Easing.InOutCirc
         }
         PropertyAnimation {
@@ -56,7 +56,7 @@ PanelWindow {
             property: "width"
             to: 0
             alwaysRunToEnd: true
-            duration: Config.appearence.animationDuration || 500
+            duration: ThemeService.animationDuration
             easing.type: Easing.InOutCirc
             onFinished: {
                 applicationsContent.visible = false;
@@ -101,7 +101,7 @@ PanelWindow {
             anchors.fill: parent
             visible: false
             // smooth: true
-            color: "#01000000"
+            color: ThemeService.background
         }
 
         Shape {

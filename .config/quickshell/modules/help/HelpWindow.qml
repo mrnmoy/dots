@@ -73,7 +73,7 @@ Loader {
                 // implicitHeight: 50
                 anchors.margins: 16
                 radius: 16
-                color: "#0fffffff"
+                color: ThemeService.background
                 clip: true
 
                 ColumnLayout {

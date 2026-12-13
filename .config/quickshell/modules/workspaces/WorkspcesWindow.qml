@@ -112,7 +112,7 @@ PanelWindow {
             anchors.fill: parent
             visible: false
             // smooth: true
-            color: "#01000000"
+            color: ThemeService.background
         }
 
         Shape {

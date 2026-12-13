@@ -47,42 +47,32 @@ Rectangle {
 
     ColumnLayout {
         id: content
-        // anchors.fill: parent
-        // implicitWidth: parent.width
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.margins: 8
         spacing: 8
-        // Rectangle {
-        //     anchors.fill: parent
-        //     color: "#0fffffff"
-        // }
 
         RowLayout {
             implicitHeight: 20
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignTop
-            spacing: 0
             Layout.topMargin: 8
+            spacing: 0
 
-            Item {
+            Rectangle {
                 implicitWidth: 32
                 implicitHeight: 32
                 Layout.rightMargin: 8
+                color: "#0fffffff"
+                radius: 20
 
                 Image {
                     id: imageSource
                     visible: false
                     anchors.fill: image
                     fillMode: Image.PreserveAspectFit
-
-                    source: root.modelData.image || ""
-                    asynchronous: true
-                    onStatusChanged: {
-                        if (status === Image.Error) {
-                            visible = false;
-                        }
-                    }
+                    source: root.modelData.image || root.modelData.appIcon
+                    // "../../assets/ic_om.svg"
                 }
 
                 Rectangle {
@@ -104,65 +94,107 @@ Rectangle {
                     maskSpreadAtMin: 1.0
                 }
 
-                Image {
-                    id: appIconSource
-                    visible: false
-                    anchors.fill: appIcon
-                    fillMode: Image.PreserveAspectFit
-
-                    property int sourceIndex: 0
-                    property var iconSources: [`/usr/share/pixmaps/${root.modelData.appIcon}`, `/usr/share/icons/hicolor/scalable/apps/${root.modelData.appIcon}.svg`, `/usr/share/icons/hicolor/32x32/apps/${root.modelData.appIcon}`]
-
-                    source: iconSources[sourceIndex]
-                    asynchronous: true
-                    onStatusChanged: {
-                        if (status === Image.Error) {
-                            if (root.modelData.appIcon !== "" && sourceIndex < iconSources.length - 1)
-                                sourceIndex = sourceIndex + 1;
-                            else
-                                visible = false;
-                        }
-                    }
-                }
-
-                Rectangle {
-                    id: appIconMask
-                    anchors.fill: parent
-                    radius: 20
-                    visible: false
-                    layer.enabled: true
-
-                    // width: 16
-                    // height: 16
-                    // anchors.top: parent.top
-                    // anchors.right: parent.right
-                }
-
-                MultiEffect {
-                    id: appIcon
-                    visible: !image.visible && appIconSource.status === Image.Ready
-                    anchors.fill: appIconMask
-                    source: appIconSource
-                    maskSource: appIconMask
-                    maskEnabled: true
-                    maskThresholdMin: 0.5
-                    maskSpreadAtMin: 1.0
-                }
-
-                Rectangle {
-                    anchors.fill: parent
-                    visible: !image.visible && !appIcon.visible
-                    radius: 20
-                    color: "#0fffffff"
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: "󰂚"
-                        color: "#ffffff"
-                        font.pixelSize: 20
-                    }
+                Text {
+                    visible: !image.visible
+                    text: "󰂚"
+                    color: "#ffffff"
+                    font.pixelSize: 20
+                    anchors.centerIn: parent
                 }
             }
+            // Item {
+            //     implicitWidth: 32
+            //     implicitHeight: 32
+            //     Layout.rightMargin: 8
+            //
+            // Image {
+            //     id: imageSource
+            //     visible: false
+            //     anchors.fill: image
+            //     fillMode: Image.PreserveAspectFit
+            //
+            //     source: root.modelData.image || ""
+            //     asynchronous: true
+            //     onStatusChanged: {
+            //         if (status === Image.Error) {
+            //             visible = false;
+            //         }
+            //     }
+            // }
+            //
+            // Rectangle {
+            //     id: imageMask
+            //     anchors.fill: parent
+            //     radius: 20
+            //     visible: false
+            //     layer.enabled: true
+            // }
+            //
+            // MultiEffect {
+            //     id: image
+            //     visible: imageSource.status === Image.Ready
+            //     anchors.fill: imageMask
+            //     source: imageSource
+            //     maskSource: imageMask
+            //     maskEnabled: true
+            //     maskThresholdMin: 0.5
+            //     maskSpreadAtMin: 1.0
+            // }
+            //
+            // Image {
+            //     id: appIconSource
+            //     visible: false
+            //     anchors.fill: appIcon
+            //     fillMode: Image.PreserveAspectFit
+            //
+            //     property int sourceIndex: 0
+            //     property var iconSources: [`/usr/share/pixmaps/${root.modelData.appIcon}`, `/usr/share/icons/hicolor/scalable/apps/${root.modelData.appIcon}.svg`, `/usr/share/icons/hicolor/32x32/apps/${root.modelData.appIcon}`]
+            //
+            //     source: iconSources[sourceIndex]
+            //     asynchronous: true
+            //     onStatusChanged: {
+            //         if (status === Image.Error) {
+            //             if (root.modelData.appIcon !== "" && sourceIndex < iconSources.length - 1)
+            //                 sourceIndex = sourceIndex + 1;
+            //             else
+            //                 visible = false;
+            //         }
+            //     }
+            // }
+            //
+            // Rectangle {
+            //     id: appIconMask
+            //     anchors.fill: parent
+            //     radius: 20
+            //     visible: false
+            //     layer.enabled: true
+            // }
+            //
+            // MultiEffect {
+            //     id: appIcon
+            //     visible: !image.visible && appIconSource.status === Image.Ready
+            //     anchors.fill: appIconMask
+            //     source: appIconSource
+            //     maskSource: appIconMask
+            //     maskEnabled: true
+            //     maskThresholdMin: 0.5
+            //     maskSpreadAtMin: 1.0
+            // }
+            //
+            //     Rectangle {
+            //         anchors.fill: parent
+            //         visible: !image.visible && !appIcon.visible
+            //         radius: 20
+            //         color: "#0fffffff"
+            //
+            //         Text {
+            //             anchors.centerIn: parent
+            //             text: "󰂚"
+            //             color: "#ffffff"
+            //             font.pixelSize: 20
+            //         }
+            //     }
+            // }
 
             ColumnLayout {
                 Layout.fillWidth: true

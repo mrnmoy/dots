@@ -8,6 +8,7 @@ Singleton {
     property ShellScreen screen: Quickshell.screens[0]
     // property bool activeFocus: mediaplayer
 
+    property bool bar: true
     property bool controlcenter: false
     property bool mediaplayer: false
     property bool launcher: false

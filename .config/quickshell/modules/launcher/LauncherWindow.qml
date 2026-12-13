@@ -83,7 +83,7 @@ PanelWindow {
             property: "height"
             alwaysRunToEnd: true
             to: root.height
-            duration: Config.appearence.animationDuration || 500
+            duration: ThemeService.animationDuration
             easing.type: Easing.InOutCirc
         }
         PropertyAnimation {
@@ -92,7 +92,7 @@ PanelWindow {
             property: "height"
             alwaysRunToEnd: true
             to: 0
-            duration: Config.appearence.animationDuration || 500
+            duration: ThemeService.animationDuration
             easing.type: Easing.InOutCirc
             onFinished: {
                 ShellState.launcher = false;
@@ -169,7 +169,7 @@ PanelWindow {
             anchors.fill: parent
             visible: false
             // smooth: true
-            color: "#01000000"
+            color: ThemeService.background
         }
 
         Shape {

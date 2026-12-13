@@ -4,12 +4,12 @@ export QT_STYLE_OVERRIDE=kvantum
 export QT_QPA_PLATFORM=wayland
 starship init fish | source
 
-export DOTFILES="$HOME/dotfiles"
-export ANDROID_HOME=/opt/android-sdk
-export ANDROID_SDK=/opt/android-sdk
-export ANDROID_NDK=/opt/android-ndk
-export ANDROID_NDK_HOME=/opt/android-ndk
-export NDK_HOME=/opt/android-ndk
+# export DOTFILES="$HOME/dotfiles"
+# export ANDROID_HOME=/opt/android-sdk
+# export ANDROID_SDK=/opt/android-sdk
+# export ANDROID_NDK=/opt/android-ndk
+# export ANDROID_NDK_HOME=/opt/android-ndk
+# export NDK_HOME=/opt/android-ndk
 
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
@@ -74,8 +74,5 @@ alias inou='arduino-cli upload'
 alias inor='arduino-cli compile && arduino-cli upload'
 alias pde='processing cli'
 alias gen-colors='wal -i ~/dotfiles/hypr/background.jpg -n -s --out-dir ~/dotfiles/wal'
-
-# alias setwal='~/dotfiles/scripts/setwal.sh'
-alias setwal='~/dotfiles-stow/.config/quickshell/scripts/setwal.sh'
 
 zoxide init fish | source
