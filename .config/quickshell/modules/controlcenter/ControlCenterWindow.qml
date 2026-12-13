@@ -117,7 +117,7 @@ PanelWindow {
             anchors.fill: parent
             visible: false
             // smooth: true
-            color: Config.appearence.transparent ? "#01000000" : "#000000"
+            color: ThemeService.background
         }
 
         Shape {

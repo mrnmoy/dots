@@ -16,7 +16,7 @@ Singleton {
     // readonly property var colors: Colors
     // readonly property alias colors: qmlcolors.item
     readonly property var colors: JSON.parse(colorsFile.data()).colors
-    readonly property color background: Config.appearence.transparent ? "#01000000" : Config.appearence.blackBg ? "#000000" : colors.color0
+    readonly property color background: Config.appearence.transparent ? "#01000000" : Config.appearence.blackBg ? "#e6000000" : colors.color0
     readonly property int animationDuration: Config.appearence.animationDuration || 500
 
     FileView {
