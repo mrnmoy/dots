@@ -10,9 +10,10 @@ import "./modules/mpd"
 import "./modules/bar"
 import "./modules/launcher"
 import "./modules/clipboard"
+import "./modules/workspaces"
 import "./modules/controlcenter"
+import "./modules/configeditor"
 import "./modules"
-import "./services"
 
 ShellRoot {
     id: root
@@ -42,29 +43,11 @@ ShellRoot {
 
     OsdWindow {}
     NotificationWindow {}
+    ConfigEditorWindow {}
 
-    Loader {
-        active: ShellState.help
-        sourceComponent: Component {
-            HelpWindow {}
-        }
-    }
-    Loader {
-        active: ShellState.wallpaper
-        sourceComponent: Component {
-            WallpaperSelectorWindow {}
-        }
-    }
-    Loader {
-        active: ShellState.logout
-        sourceComponent: Component {
-            LogoutWindow {}
-        }
-    }
-    Loader {
-        active: ShellState.mpd
-        sourceComponent: Component {
-            MpdWindow {}
-        }
-    }
+    HelpWindow {}
+    WallpaperSelectorWindow {}
+    LogoutWindow {}
+    MpdWindow {}
+    WorkspcesWindow {}
 }

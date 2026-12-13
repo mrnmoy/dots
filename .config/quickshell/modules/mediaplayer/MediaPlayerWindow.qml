@@ -23,7 +23,7 @@ Item {
         property: "height"
         alwaysRunToEnd: true
         to: 320
-        duration: Config.appearence.animationDuration || 500
+        duration: ThemeService.animationDuration
         easing.type: Easing.InOutCirc
     }
     PropertyAnimation {
@@ -32,7 +32,7 @@ Item {
         property: "height"
         alwaysRunToEnd: true
         to: 0
-        duration: Config.appearence.animationDuration || 500
+        duration: ThemeService.animationDuration
         easing.type: Easing.InOutCirc
         onFinished: root.close()
     }
@@ -75,7 +75,7 @@ Item {
         anchors.fill: parent
         visible: false
         // smooth: true
-        color: "#01000000"
+        color: ThemeService.background
     }
 
     Shape {

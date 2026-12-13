@@ -4,12 +4,12 @@ export QT_STYLE_OVERRIDE=kvantum
 export QT_QPA_PLATFORM=wayland
 starship init fish | source
 
-export DOTFILES="$HOME/dotfiles"
-export ANDROID_HOME=/opt/android-sdk
-export ANDROID_SDK=/opt/android-sdk
-export ANDROID_NDK=/opt/android-ndk
-export ANDROID_NDK_HOME=/opt/android-ndk
-export NDK_HOME=/opt/android-ndk
+# export DOTFILES="$HOME/dotfiles"
+# export ANDROID_HOME=/opt/android-sdk
+# export ANDROID_SDK=/opt/android-sdk
+# export ANDROID_NDK=/opt/android-ndk
+# export ANDROID_NDK_HOME=/opt/android-ndk
+# export NDK_HOME=/opt/android-ndk
 
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
@@ -52,6 +52,7 @@ alias ytda='yt-dlp -i -x -f ba -o "%(title)s.%(ext)s" --embed-metadata --embed-t
 alias ytdv='yt-dlp --embed-metadata --embed-thumbnail -t mkv'
 alias ytdp='sh ~/dotfiles/scripts/ytdlp-segment.sh'
 alias ytdh='yt-dlp --cookies-from-browser firefox:$HOME/.zen/6t9sh81n.Default\ \(beta\)'
+alias ytdam='yt-dlp -t mp3'
 
 alias bunst='bun start'
 alias bunrd='bun run dev'
@@ -73,8 +74,5 @@ alias inou='arduino-cli upload'
 alias inor='arduino-cli compile && arduino-cli upload'
 alias pde='processing cli'
 alias gen-colors='wal -i ~/dotfiles/hypr/background.jpg -n -s --out-dir ~/dotfiles/wal'
-
-# alias setwal='~/dotfiles/scripts/setwal.sh'
-alias setwal='~/dotfiles-stow/.config/quickshell/scripts/setwal.sh'
 
 zoxide init fish | source

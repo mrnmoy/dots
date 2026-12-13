@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell.Io
 import Quickshell.Services.Mpris
 import "../config"
+import "../services"
 
 QtObject {
     id: root
@@ -29,10 +30,14 @@ QtObject {
     }
 
     onCurrentLyricsIndexChanged: {
-        if (lyrics.count > currentLyricsIndex + 1) {
+        if (currentLyricsIndex === 0) {
+            lyricsTimer.interval = lyrics.get(currentLyricsIndex + 1).time;
+        } else if (currentLyricsIndex < lyrics.count - 1) {
             lyricsTimer.interval = lyrics.get(currentLyricsIndex + 1).time - source.position;
-            lyricsTimer.reset();
+        } else {
+            lyricsTimer.interval = source.length - source.position;
         }
+        lyricsTimer.reset();
     }
 
     function fetchLyrics(): void {
@@ -67,30 +72,32 @@ QtObject {
     property Connections trackChangeConn: Connections {
         target: root.source
 
+        function onTrackArtUrlChanged() {
+            if (root.source.trackArtUrl !== "") {
+                if (Config.appearence.dynamicColors === "auto" || Config.appearence.dynamicColors === "media")
+                    ThemeService.set(root.source.trackArtUrl.split("file://")[1], Config.appearence.dynamicWallpaper, true);
+            }
+        }
+
         function onPostTrackChanged() {
-            root.source.position = 0; // TODO fix non-zero position after track ends
+            root.source.position = 0; // TODO: fix non-zero position after track ends
             if (root.lyricsEnabled) {
-                // if (root.source.loopState !== MprisLoopState.Track && root.lyrics.count !== 0) {
                 root.lyrics.clear();
                 root.fetchLyrics();
-
-                if (Config.appearence.dynamicColors === "auto" || Config.appearence.dynamicColors === "media")
-                    root.mediaArtColorsProc.running = true;
-
-                if (Config.appearence.dynamicWallpaper)
-                    root.dynamicWallpaperProc.running = true;
-                console.log(root.source.trackArtUrl.split("file://")[1]);
-                // }
             }
         }
     }
 
     property FrameAnimation lyricsTimer: FrameAnimation {
-        running: root.lyricsEnabled && root.source.isPlaying && root.lyrics.count > 0 && root.currentLyricsIndex !== root.lyrics.count - 1
+        // running: root.lyricsEnabled && root.source.isPlaying && root.lyrics.count > 0 && root.currentLyricsIndex !== root.lyrics.count - 1
+        running: root.lyricsEnabled && root.source.isPlaying && root.lyrics.count > 0
         property real interval: 0.00
         onTriggered: {
             if (elapsedTime >= interval) {
-                root.currentLyricsIndex = root.currentLyricsIndex + 1;
+                if (root.currentLyricsIndex < root.lyrics.count - 1)
+                    root.currentLyricsIndex = root.currentLyricsIndex + 1;
+                else
+                    root.currentLyricsIndex = 0;
             }
         }
     }
@@ -141,15 +148,5 @@ QtObject {
         onTriggered: {
             root.source.positionChanged();
         }
-    }
-
-    property Process mediaArtColorsProc: Process {
-        running: Config.appearence.dynamicColors === "auto" || Config.appearence.dynamicColors === "media"
-        command: ["/bin/sh", "-c", `cwal -i ${root.source.trackArtUrl.split("file://")[1]} -o /home/mrinmoy/.config/themes`]
-    }
-
-    property Process dynamicWallpaperProc: Process {
-        running: Config.appearence.dynamicWallpaper
-        command: ["/bin/sh", "-c", `hyprctl hyprpaper wallpaper ", ${root.source.trackArtUrl.split("file://")[1]}, fill"`]
     }
 }

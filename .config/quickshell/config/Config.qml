@@ -7,28 +7,32 @@ import "../services"
 Singleton {
     id: root
 
-    readonly property var launcher: ({
+    property var launcher: ({
             favourites: ["Alacritty", "Zen Browser", "thunar",]
         })
 
-    readonly property var onScreenNotification: ({
+    property var onScreenNotification: ({
             maxLength: 3,
             timeout: 5000
         })
 
-    readonly property var appearence: ({
+    property var appearence: ({
+            transparent: false,
+            blackBg: true,
             theme: "auto" // "auto" | "light" | "dark"
             ,
-            dynamicColors: "auto" // "auto" | "wallpaper" | "media" | "none"
+            dynamicColors: "wallpaper" // "auto" | "wallpaper" | "media" | "none"
             ,
-            dynamicWallpaper: true,
+            dynamicWallpaper: false,
             // wallpaperBlur:, 20 // TODO
             animationDuration: 250,
             timeout: 0
         })
 
-    readonly property var media: ({
+    property var media: ({
             lyricsEnabled: true,
             blacklist: ["Mozilla zen"]
         })
+
+    property string wallpapersDir: "Downloads"
 }

@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Mpris
 import "../types"
+import "../config"
 
 Singleton {
     id: root
@@ -17,7 +18,6 @@ Singleton {
     readonly property list<Player> players: {
         let result = [];
 
-        console.log(Mpris.players.values.length);
         // for (let i = 0; i < Mpris.players.rowCount(); i++) {
         for (let i = 0; i < Mpris.players.values.length; i++) {
             result.push(wrapper.createObject(root, {
@@ -36,6 +36,9 @@ Singleton {
     onPlayerChanged: {
         if (player !== undefined) {
             lastPlayerIndex = players.indexOf(player);
+
+            if (Config.appearence.dynamicColors === "auto" || Config.appearence.dynamicColors === "media")
+                ThemeService.set(root.player.source.trackArtUrl.split("file://")[1], Config.appearence.dynamicWallpaper, true);
         }
     }
     // onActivePlayersChanged: {

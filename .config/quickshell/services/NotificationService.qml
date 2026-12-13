@@ -10,6 +10,8 @@ Singleton {
 
     readonly property ListModel onScreenNotificationsModel: ListModel {}
     readonly property ListModel trackedNotificationsModel: ListModel {}
+    readonly property alias trackedNotifications: server.trackedNotifications
+
     // readonly property list<Notification> onScreenNotifications: onScreenNotificationsModel
     // readonly property list<Notification> trackedNotifications: server.trackedNotifications.values
 
@@ -47,11 +49,17 @@ Singleton {
 
     NotificationServer {
         id: server
-        actionsSupported: true
-        bodySupported: true
         imageSupported: true
         inlineReplySupported: true
+        actionsSupported: true
+        actionIconsSupported: true
+        bodySupported: true
         bodyImagesSupported: true
+        bodyHyperlinksSupported: true
+        bodyMarkupSupported: true
+        persistenceSupported: true
+
+        onTrackedNotificationsChanged: console.log("Tracked notifications", JSON.stringify(trackedNotifications))
 
         onNotification: n => {
             console.log("Notification", JSON.stringify(n));

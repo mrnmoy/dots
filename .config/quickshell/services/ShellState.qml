@@ -2,11 +2,13 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Services.Polkit
 
 Singleton {
     property ShellScreen screen: Quickshell.screens[0]
     // property bool activeFocus: mediaplayer
 
+    property bool bar: true
     property bool controlcenter: false
     property bool mediaplayer: false
     property bool launcher: false
@@ -17,4 +19,7 @@ Singleton {
     property bool wallpaper: false
     property bool logout: false
     property bool mpd: false
+    property bool configeditor: false
+    property bool workspaces: false
+    property bool authflow: PolkitAgent.isActive
 }

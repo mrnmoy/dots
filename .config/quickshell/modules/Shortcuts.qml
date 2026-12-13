@@ -59,9 +59,7 @@ Scope {
 
         onPressed: {
             // ShellState.help = !ShellState.help;
-            // ShellState.wallpaper = !ShellState.wallpaper;
-            // ShellState.logout = !ShellState.logout;
-            ShellState.mpd = !ShellState.mpd;
+            ShellState.workspaces = !ShellState.workspaces;
         }
     }
 
@@ -71,6 +69,15 @@ Scope {
 
         onPressed: {
             ShellState.logout = !ShellState.logout;
+        }
+    }
+
+    GlobalShortcut {
+        name: "configeditor"
+        description: "Toggle config editor"
+
+        onPressed: {
+            ShellState.configeditor = !ShellState.configeditor;
         }
     }
 
